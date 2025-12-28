@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Borderless Bullethell Game</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      background-color: #242424;
+      color: #ffffff;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+      font-size: 2.5em;
+      color: #ffffff;
+    }
+
+    button {
+      padding: 16px 32px;
+      font-size: 1.5em;
+      font-weight: bold;
+      background-color: #ffffff;
+      color: #242424;
+      border: 2px solid #ffffff;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #e0e0e0;
+      border-color: #e0e0e0;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Borderless Bullethell Game</h1>
+  <button id="downloadBtn">Download</button>
+
+  <script>
+    document.getElementById('downloadBtn').addEventListener('click', function() {
+      // URL to your zip file
+      const zipUrl = 'game.zip'; // Replace this with your actual zip file path
+      const a = document.createElement('a');
+      a.href = zipUrl;
+      a.download = 'BorderlessBullethellGame.zip'; // Name of the downloaded file
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    });
+  </script>
+
+</body>
+</html>
